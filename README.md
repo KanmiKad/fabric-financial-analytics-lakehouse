@@ -10,12 +10,13 @@ Unify member, deposit, lending, and transaction data into governed Delta tables 
 
 ```mermaid
 flowchart TD
-    A["Synthetic CSV sources"] --> B["Fabric pipeline"]
+    A["Synthetic financial data"] --> B["Fabric pipeline"]
     B --> C["Bronze Delta tables"]
     C --> D["Silver validation and conformance"]
     D --> E["Gold star schema"]
-    E --> F["Power BI semantic model"]
-    D --> G["Quality and audit tables"]
+    E --> F["Direct Lake semantic model"]
+    F --> G["Power BI portfolio report"]
+    D --> H["Quality and audit tables"]
 ```
 
 ## Repository contents
@@ -30,12 +31,37 @@ flowchart TD
 ## Demonstrated capabilities
 
 - OneLake/Lakehouse organization and Delta tables
-- Parameterized, incremental ingestion with batch IDs and watermarks
+- Parameterized ingestion with batch IDs and watermarks
 - Schema enforcement, quarantine, deduplication, and referential checks
-- Slowly changing member attributes and monthly account snapshots
+- Member, account, loan, transaction, branch, and monthly snapshot processing
 - Gold dimensional model and business-ready measures
-- Pipeline auditing, reconciliation, and replay guidance
-- Direct Lake-oriented Power BI semantic-model design
+- Pipeline auditing, reconciliation, replay, and capacity-failure recovery
+- Direct Lake semantic model with active single-direction relationships
+- Power BI report backed by reusable DAX measures
+
+## Verified Fabric implementation
+
+The proof of concept was executed in a Microsoft Fabric trial workspace using the synthetic dataset included in this repository.
+
+- Lakehouse: `FinancialAnalyticsLakehouse`
+- Build notebook: `00_Synthetic_Medallion_Build`
+- Orchestration pipeline: `Financial_Analytics_Medallion_Pipeline`
+- Semantic model: `Financial_Analytics_Semantic_Model`
+- Report: `Financial_Analytics_Portfolio_Report`
+- Notebook execution: 20 successful Spark jobs
+- Pipeline execution: successful after releasing a competing interactive Spark session
+- Semantic model: six presentation tables, five active relationships, and six DAX measures
+
+The saved report produced these synthetic demonstration values:
+
+| Metric | Result |
+|---|---:|
+| Total deposit balance | $111.56M |
+| Outstanding loan balance | $29.84M |
+| Delinquency rate | 12.90% |
+| Transaction volume | 6K |
+
+These values are reproducibility evidence for the synthetic proof of concept, not production financial results.
 
 ## Quick local validation
 
@@ -45,10 +71,10 @@ python src/generate_synthetic_data.py
 python -m pytest tests -q
 ```
 
-## Fabric implementation
+## Fabric deployment
 
-Follow [`docs/fabric-deployment.md`](docs/fabric-deployment.md). The JSON and notebooks are source-controlled design assets; workspace item IDs and connections must be configured after import. Screenshots and run evidence should only be added after execution in a real Fabric workspace.
+Follow [docs/fabric-deployment.md](docs/fabric-deployment.md). Workspace item IDs and connections are environment-specific and must be configured after import. The repository assets remain safe to publish because all input data, identifiers, business rules, and results are synthetic.
 
 ## Responsible presentation
 
-Describe this project as a **self-directed Microsoft Fabric proof of concept using synthetic data**. Do not present the included run expectations as evidence that Fabric execution has already occurred.
+Describe this project as a **self-directed Microsoft Fabric proof of concept using synthetic data**. It demonstrates hands-on workspace execution, but it is not a production implementation and should not be represented as employer work.
