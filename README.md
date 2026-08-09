@@ -25,7 +25,7 @@ flowchart TD
 - `notebooks/`: Fabric-ready PySpark notebooks for Bronze, Silver, Gold, and quality processing
 - `pipelines/`: illustrative Fabric Data Factory pipeline definition
 - `semantic-model/`: Power BI star-schema, measures, and report specification
-- `docs/`: deployment, architecture, operations, and validation guidance
+- `docs/`: deployment, architecture, operations, validation guidance, and verified screenshots
 - `tests/`: local source-data tests
 
 ## Demonstrated capabilities
@@ -51,6 +51,14 @@ The proof of concept was executed in a Microsoft Fabric trial workspace using th
 - Notebook execution: 20 successful Spark jobs
 - Pipeline execution: successful after releasing a competing interactive Spark session
 - Semantic model: six presentation tables, five active relationships, and six DAX measures
+
+### Semantic model evidence
+
+![Microsoft Fabric semantic model showing the presentation tables and relationships](docs/fabric-semantic-model.jpg)
+
+### Power BI report evidence
+
+![Power BI report showing the verified synthetic portfolio results](docs/fabric-portfolio-report.jpg)
 
 The saved report produced these synthetic demonstration values:
 
