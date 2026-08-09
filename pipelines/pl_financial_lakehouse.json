@@ -1,0 +1,59 @@
+{
+  "name": "pl_financial_lakehouse",
+  "description": "Portfolio design template; bind notebook and Lakehouse references after import.",
+  "parameters": {
+    "run_date": {
+      "type": "String"
+    },
+    "full_reload": {
+      "type": "Bool",
+      "defaultValue": false
+    }
+  },
+  "activities": [
+    {
+      "name": "NB_Bronze_Ingest",
+      "type": "TridentNotebook",
+      "dependsOn": [],
+      "parameters": [
+        "run_date",
+        "full_reload"
+      ]
+    },
+    {
+      "name": "NB_Silver_Conform",
+      "type": "TridentNotebook",
+      "dependsOn": [
+        "NB_Bronze_Ingest"
+      ],
+      "parameters": [
+        "run_date"
+      ]
+    },
+    {
+      "name": "NB_Gold_Model",
+      "type": "TridentNotebook",
+      "dependsOn": [
+        "NB_Silver_Conform"
+      ],
+      "parameters": [
+        "run_date"
+      ]
+    },
+    {
+      "name": "NB_Data_Quality",
+      "type": "TridentNotebook",
+      "dependsOn": [
+        "NB_Gold_Model"
+      ],
+      "parameters": [
+        "run_date"
+      ]
+    }
+  ],
+  "failureHandling": {
+    "logAudit": true,
+    "advanceWatermark": false,
+    "alert": "Configure workspace notification"
+  }
+}
